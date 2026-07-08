@@ -15,14 +15,14 @@ Se parte de una única tabla con información repetida (categoría y subcategor�
 
 1. Creación de la base de datos SQLite `db_any_company_global` en DBeaver.
 2. Creación de la tabla `sales_not_normalized` e inserción de los 10 registros de partida.
-3. Diseño del diagrama de Chen con el modelo normalizado (ver sección [Diagrama Entidad-Relación](#diagrama-entidad-relación)).
+3. Diseño del diagrama de Chen con el modelo normalizado (ver sección [Diagrama Entidad-Relación](#diagrama_de_Chen)).
 4. Normalización de la base de datos en DBeaver: creación de 8 tablas (6 entidades + 2 tablas de unión) con sus respectivas claves primarias y foráneas.
 5. Migración de los datos desde `sales_not_normalized` hacia las tablas normalizadas, conservando todas las relaciones.
 6. Consulta SQL para obtener el país de una venta concreta a partir de su `id`, verificando así que la normalización conserva correctamente las relaciones originales.
 
 ## Diagrama Entidad-Relación
 
-*(Inserta aquí la captura del diagrama de Chen exportado desde draw.io, por ejemplo: `![Diagrama de Chen](diagrama_de_Chen.png)`)*
+![Diagrama de Chen](assets/diagrama_de_Chen.png)
 
 El modelo consta de **8 tablas**:
 
@@ -194,6 +194,16 @@ Canada
 
 ## 📷 Capturas del proceso
 
-*(Inserta aquí las capturas relevantes: creación de la base de datos, tablas creadas en DBeaver, diagrama de la base de datos generado por DBeaver, y el diagrama de Chen de draw.io)*
+### Tablas normalizadas creadas en DBeaver
+
+![Tablas normalizadas](assets/imagen1.png)
+
+### Diagrama ER generado por DBeaver
+
+![Diagrama ER DBeaver](assets/Diagrama-ER.png)
+
+### Resultado de la consulta (país de la venta id=3)
+
+![Resultado consulta](assets/imagen2.png)
 
 
