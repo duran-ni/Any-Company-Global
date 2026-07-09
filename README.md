@@ -15,7 +15,7 @@ Se parte de una única tabla con información repetida (categoría y subcategor�
 
 1. Creación de la base de datos SQLite `db_any_company_global` en DBeaver.
 2. Creación de la tabla `sales_not_normalized` e inserción de los 10 registros de partida.
-3. Diseño del diagrama de Chen con el modelo normalizado (ver sección [Diagrama Entidad-Relación](#diagrama_de_Chen)).
+3. Diseño del diagrama de Chen con el modelo normalizado (ver sección [Diagrama Entidad-Relación](#diagrama-entidad-relación)).
 4. Normalización de la base de datos en DBeaver: creación de 8 tablas (6 entidades + 2 tablas de unión) con sus respectivas claves primarias y foráneas.
 5. Migración de los datos desde `sales_not_normalized` hacia las tablas normalizadas, conservando todas las relaciones.
 6. Consulta SQL para obtener el país de una venta concreta a partir de su `id`, verificando así que la normalización conserva correctamente las relaciones originales.
@@ -24,19 +24,14 @@ Se parte de una única tabla con información repetida (categoría y subcategor�
 
 ![Diagrama de Chen](assets/diagrama_de_Chen.png)
 
-El modelo consta de **8 tablas**:
+El modelo conceptual consta de **6 entidades**:
 
-**6 entidades:**
 - `food_category`
 - `food_subcategory`
 - `continent`
 - `country`
 - `cities`
 - `sales`
-
-**2 tablas de unión (relaciones N:M):**
-- `food_subcategory_sales`
-- `cities_sales`
 
 ### Relaciones
 
@@ -45,12 +40,14 @@ El modelo consta de **8 tablas**:
 | `food_category` | has | `food_subcategory` | 1:N |
 | `continent` | has | `country` | 1:N |
 | `country` | has | `cities` | 1:N |
-| `food_subcategory` | has | `food_subcategory_sales` | 1:N |
-| `sales` | has | `food_subcategory_sales` | 1:N |
-| `cities` | has | `cities_sales` | 1:N |
-| `sales` | has | `cities_sales` | 1:N |
+| `food_subcategory` | has | `sales` | N:M |
+| `cities` | has | `sales` | N:M |
 
-## Estructura de las tablas
+> **Nota**: las relaciones `food_subcategory`↔`sales` y `cities`↔`sales` son de tipo muchos a muchos (N:M), por lo que en el diagrama de Chen se representan con un rombo directo entre ambas entidades, sin necesidad de una tabla intermedia. Esa tabla intermedia sí es necesaria a la hora de implementar la base de datos en SQL (ver siguiente sección), ya que un motor relacional no puede resolver una relación N:M sin una tabla de unión.
+
+## Estructura de las tablas (implementación en SQL)
+
+Para implementar las 2 relaciones N:M en un motor de base de datos relacional, se crean 2 tablas de unión adicionales, resultando en un total de **8 tablas** en la base de datos:
 
 | Tabla | Columnas | Clave primaria | Clave(s) foránea(s) |
 |---|---|---|---|
